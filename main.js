@@ -399,7 +399,7 @@
     form.addEventListener("submit", function (e) {
       // honeypot: silently drop bot submissions
       var hp = form.querySelector('input[name="_gotcha"]');
-      if (hp && hp.value) { e.preventDefault(); return; }
+      if ((btn && btn.disabled) || (hp && hp.value)) { e.preventDefault(); return; }
 
       // Show a helpful fallback when the form is not connected.
       if (form.action.indexOf(PLACEHOLDER) !== -1) {
@@ -427,7 +427,7 @@
             form.reset();
             if (status) {
               status.textContent = form.querySelector('select[name="interested_in"]')
-                ? "Thanks! Your session request is in. I'll reply within 48 hours to confirm the time, location, and payment details."
+                ? "Thanks for reaching out. I’ll reply within 48 hours."
                 : "Got it. Your message is in, and I’ll get back to you within 48 hours.";
               status.className = "form-status ok show";
             }
@@ -470,6 +470,7 @@
     function start() {
       if (enabled || !["360soccertraining.com","www.360soccertraining.com"].includes(location.hostname)) return;
       enabled = true;
+      window["ga-disable-" + id] = false;
       tag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
       tag("consent","update",{analytics_storage:"granted"});
       tag("js",new Date());
@@ -496,7 +497,11 @@
         try { localStorage.setItem(key,choice); } catch (_) {}
         panel.remove();
         if (choice === "yes") start();
-        else if (enabled) window.location.reload();
+        else if (enabled) {
+          enabled = false;
+          window["ga-disable-" + id] = true;
+          tag("consent","update",{analytics_storage:"denied"});
+        }
       });
     });
     var footer = document.querySelector(".footer-bottom") || document.querySelector("footer");

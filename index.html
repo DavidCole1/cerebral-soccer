@@ -246,19 +246,19 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Kickoff</p>
-          <h2>Book Sessions</h2>
-          <p class="lede">Request a session for your player. I'll reply personally within 48 hours to confirm availability and location before your booking is finalized.</p>
+          <h2>Contact Daniel</h2>
+          <p class="lede">Have a question or need a different time? Send me a message and I’ll reply within 48 hours.</p>
         </div>
 
-        <form class="form-shell" action="https://formspree.io/f/mjgnkwee" method="POST" data-dsl-form novalidate="">
+        <form class="form-shell" action="https://formspree.io/f/mjgnkwee" method="POST" data-dsl-form>
           <div class="form-grid">
             <div>
-              <label for="c-parent">Parent / guardian name</label>
-              <input id="c-parent" name="parent_name" type="text" autocomplete="name" required>
+              <label for="c-parent">Your name (adult or guardian)</label>
+              <input id="c-parent" name="parent_name" type="text" autocomplete="name" pattern=".*\S.*" required>
             </div>
             <div>
-              <label for="c-player">Player name &amp; age</label>
-              <input id="c-player" name="player_name_age" type="text" placeholder="e.g. Alex, 12" required>
+              <label for="c-player">Player’s first name <span class="hint">(optional)</span></label>
+              <input id="c-player" name="player_name_age" type="text" placeholder="First name only">
             </div>
             <div>
               <label for="c-email">Email</label>
@@ -269,8 +269,8 @@
               <input id="c-phone" name="phone" type="tel" autocomplete="tel">
             </div>
             <div>
-              <label for="c-level">Current level</label>
-              <select id="c-level" name="current_level" required>
+              <label for="c-level">Current level <span class="hint">(optional)</span></label>
+              <select id="c-level" name="current_level">
                 <option value="">Select one…</option>
                 <option>Recreational</option>
                 <option>Travel / club</option>
@@ -280,12 +280,15 @@
               </select>
             </div>
             <div>
-              <label for="c-interest">Interested in</label>
+              <label for="c-interest">How can I help?</label>
               <select id="c-interest" name="interested_in" required>
                 <option value="">Select one…</option>
                 <option>Private training</option>
                 <option>Small group training</option>
                 <option>Game Review</option>
+                <option>Other training times</option>
+                <option>Booking help</option>
+                <option>General question</option>
                 <option>Not sure yet</option>
               </select>
             </div>
@@ -294,7 +297,7 @@
               <input id="c-time" name="preferred_session_time" type="text" placeholder="e.g. Thursdays after 4 pm">
             </div>
             <div class="full">
-              <label for="c-msg">Anything else? <span class="hint">(position, club, goals)</span></label>
+              <label for="c-msg">Message <span class="hint">(leave out medical details and home addresses)</span></label>
               <textarea id="c-msg" name="message"></textarea>
             </div>
           </div>
@@ -303,9 +306,9 @@
             <small>Payment instructions will be shared once your session is confirmed.</small>
           </p>
           <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="New booking request | 360 Soccer Training website">
+          <input type="hidden" name="_subject" value="New website inquiry | 360 Soccer Training website">
           <div class="form-status" role="status" aria-live="polite"></div>
-          <p class="form-note"><button class="btn btn-cone" type="submit" data-label="Request Session">Request Session</button></p>
+          <p class="form-note"><button class="btn btn-cone" type="submit" data-label="Send Message">Send Message</button></p>
         </form>
       </div>
     </section>

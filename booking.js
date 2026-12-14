@@ -30,7 +30,11 @@
       failed = true;
       clearTimeout(timer);
       calendar.hidden = true;
-      status.textContent = "The calendar couldn’t load. Contact Daniel to request a time.";
+      status.textContent = "The calendar couldn’t load. ";
+      const contact = document.createElement("a");
+      contact.href = "/index.html#contact";
+      contact.textContent = "Request a time with Daniel";
+      status.append(contact);
       track("booking_error");
     }
     function on(action, callback) {
@@ -53,8 +57,9 @@
     });
     on("bookingSuccessfulV2", e => {
       const data = e.detail?.data;
-      if (failed || !ready || data?.status?.toUpperCase() !== "PENDING" ||
-          !data.uid || seen.has(data.uid)) return;
+      if (failed || !ready || typeof data?.status !== "string" ||
+          data.status.toUpperCase() !== "PENDING" || typeof data.uid !== "string" ||
+          !data.uid.trim() || seen.has(data.uid)) return;
       seen.add(data.uid);
       status.textContent = "Request received. Your session is awaiting Daniel’s approval.";
       track("booking_requested");
