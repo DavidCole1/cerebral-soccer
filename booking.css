@@ -1,0 +1,13 @@
+.schedule { padding-block: clamp(2rem,6vw,5rem); overflow-wrap: anywhere; }
+.schedule h1 { font-size: clamp(2.6rem,6vw,4.6rem); margin-bottom: .35em; }
+.schedule p { margin: .3em 0; max-width: 68ch; }
+.schedule .session-label { color: var(--red-dark); font: 500 .85rem/1.6 var(--font-mono); text-transform: uppercase; margin-bottom: 1.3rem; }
+.schedule a { text-decoration: underline; text-underline-offset: .18em; }
+.schedule .terms { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin: 1.6rem 0; border-block: 1px solid #bbb; padding-block: 1rem; }
+.terms strong { display:block; }
+#show-times { background:var(--red-dark); color:white; min-height:48px; }
+.schedule [hidden] { display:none; }
+#calendar { width:100%; min-height:420px; margin-block:1rem; }
+.schedule .help { margin-top:1rem; }
+.schedule :focus-visible { outline:3px solid #111; outline-offset:4px; }
+@media(max-width:680px) { .schedule .terms { grid-template-columns:1fr; gap:.4em; } }

@@ -462,23 +462,29 @@
       var u = new URL(window.location.href), clean = new URL(u.origin + u.pathname);
       ["utm_source","utm_medium","utm_campaign"].forEach(function(k) {
         var v = u.searchParams.get(k);
-        if (v && /^[a-zA-Z0-9_-]{1,64}$/.test(v)) clean.searchParams.set(k,v);
+        if (v && /^(instagram|google|gbp|organic|social|qr|magnet|car_magnet|referral|google_business_profile|website|print|bio|training)$/i.test(v)) clean.searchParams.set(k,v);
       });
       return clean.href;
     }
     function event(name, params) { if (enabled) tag("event", name, params || {}); }
     function start() {
-      if (enabled) return;
+      if (enabled || !["360soccertraining.com","www.360soccertraining.com"].includes(location.hostname)) return;
       enabled = true;
       tag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
       tag("consent","update",{analytics_storage:"granted"});
       tag("js",new Date());
       tag("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:locationForAnalytics(),page_referrer:document.referrer ? new URL(document.referrer).origin : ""});
       tag("event","page_view",{page_location:locationForAnalytics(),page_title:document.title});
+      if (bookingPage) event("booking_page_view");
       var script = document.createElement("script");
       script.async = true; script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
       document.head.appendChild(script);
     }
+    var bookingPage = !!document.querySelector(".schedule #calendar");
+    var bookingEvents = ["booking_started","booking_widget_loaded","booking_requested","booking_error"];
+    window.addEventListener("360:booking", function(e) {
+      if (bookingPage && bookingEvents.includes(e.detail)) event(e.detail);
+    });
     var panel = document.createElement("section");
     panel.setAttribute("aria-label","Analytics preference");
     panel.style.cssText="position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:620px;padding:16px;background:#fff;color:#171717;border:1px solid #bdbdbd;border-radius:8px;box-shadow:0 3px 18px #0002;z-index:10000;font:14px/1.5 system-ui,sans-serif";
@@ -508,7 +514,7 @@
       if (!a) return;
       var href=a.getAttribute("href") || "";
       if (/^(mailto:|tel:)/i.test(href)) event("contact_click",{contact_method:/^tel:/i.test(href)?"phone":"email"});
-      else if (/#contact$/.test(href)) event("booking_click");
+      else if (href === "/book") event("book_sessions_click");
     });
     window.addEventListener("360:lead",function(){ event("generate_lead"); });
   } catch (_) {}
