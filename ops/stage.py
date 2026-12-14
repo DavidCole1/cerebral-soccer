@@ -2,7 +2,7 @@
 from pathlib import Path
 from hashlib import sha1
 from urllib.request import urlopen
-import json,sys
+import json,sys,os,re
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=False)
 for name in """404.html about.html apple-touch-icon.png book.html booking.css booking.js film-room.html game-review.html google3ea35576224ed995.html images/logo-360.svg index.html main.js og.html privacy.html robots.txt sitemap.xml styles.css training.html""".split():
@@ -25,3 +25,11 @@ config=json.loads(Path('vercel.json').read_text())
 config['headers']=[{'source':'/(.*)','headers':[{'key':'X-Robots-Tag','value':'noindex'}]}]
 (out/'vercel.json').write_text(json.dumps(config,indent=2))
 print('Preview only. Media verified.')
+# A preview can exercise the official scheduler without publishing its link in Git.
+event=os.environ.get("CAL_EVENT_PATH","")
+if event:
+ if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+",event): raise ValueError("Expected username/event")
+ script=out/"booking.js"
+ source=script.read_text()
+ if source.count('const eventPath = "";')!=1: raise ValueError("Review scheduler configuration")
+ script.write_text(source.replace('const eventPath = "";','const eventPath = '+json.dumps(event)+';'))
