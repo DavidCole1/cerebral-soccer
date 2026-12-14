@@ -30,6 +30,7 @@ with sync_playwright() as pw:
   p.click('[data-choice='+('no' if mode=='deny' else 'yes')+']')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.locator('h1').count()==1
+  assert p.locator(".nav-cta").evaluate("el=>getComputedStyle(el).color")=="rgb(0, 0, 0)" if width>960 else True
   assert 'app.cal.com' not in hits
   if mode=='off':
    assert p.is_hidden('#show-times')
@@ -44,6 +45,8 @@ with sync_playwright() as pw:
    assert events().count('book_sessions_click')==1
   else:
    p.click('#show-times')
+   assert p.is_hidden(".session-photo")
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
    if mode=='error':
     p.wait_for_selector('#calendar',state='hidden')
     assert events().count('booking_error')==1

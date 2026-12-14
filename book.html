@@ -42,19 +42,28 @@
   </header>
 
 
-  <main id="main" class="container schedule">
-    <p class="session-label">60 minutes &nbsp; / &nbsp; Northern Virginia</p>
-    <h1>Book a Training Session</h1>
-    <p>Choose a time and a preferred field. Your session is confirmed only after Daniel approves it.</p>
-    <p>Parents and guardians, please book for players under 18.</p>
-    <div class="terms">
-      <p><strong>Payment</strong>Pay after training with Venmo, Zelle, or cash.</p>
-      <p><strong>Changes</strong><a href="mailto:daniel@360soccertraining.com">Email Daniel</a> to cancel or reschedule. Give at least 24 hours’ notice to cancel.</p>
+  <main id="main" class="hero on-dark schedule">
+    <div class="container booking-layout">
+      <div class="booking-copy">
+        <p class="eyebrow">Northern Virginia · 60 minutes</p>
+        <h1>Book a <span class="accent">training</span><br>session</h1>
+        <p class="booking-intro">Choose a time and a field. Daniel will review your request and confirm both by email.</p>
+        <p class="guardian">Booking for a player under 18? A parent or guardian should submit the request.</p>
+        <button hidden type="button" id="show-times" class="btn btn-cone" aria-controls="calendar">See available times <span aria-hidden="true">→</span></button>
+        <p class="help"><a href="/index.html#contact">Contact Daniel</a> for other times.</p>
+      </div>
+      <div class="booking-stage">
+        <figure class="session-photo">
+          <img src="/images/coach-session.jpg" alt="Daniel coaching a player during an individual soccer session" fetchpriority="high">
+        </figure>
+        <p id="status" role="status">Online scheduling is unavailable. Contact Daniel to request a time.</p>
+        <div id="calendar" hidden></div>
+      </div>
+      <div class="booking-policies">
+        <div><h2>Payment</h2><p>Pay after training with Venmo, Zelle, or cash.</p></div>
+        <div><h2>Schedule changes</h2><p><a href="mailto:daniel@360soccertraining.com">Email Daniel</a> to cancel or reschedule. Please give at least 24 hours’ notice to cancel.</p></div>
+      </div>
     </div>
-    <button hidden type="button" id="show-times" class="btn btn-cone" aria-controls="calendar">See available times</button>
-    <p id="status" role="status">Online scheduling is unavailable. Send Daniel your preferred time and field.</p>
-    <div id="calendar" hidden></div>
-    <p class="help"><a href="/index.html#contact">Contact Daniel</a> for other times or help booking. &nbsp; <a href="/privacy.html">Privacy</a></p>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -86,7 +95,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> 360 Soccer Training</span>
-        <span>Alexandria · Northern Virginia</span>
+        <a href="/privacy.html">Privacy</a>
       </div>
     </div>
   </footer>

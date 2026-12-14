@@ -1,13 +1,80 @@
-.schedule { padding-block: clamp(2rem,6vw,5rem); overflow-wrap: anywhere; }
-.schedule h1 { font-size: clamp(2.6rem,6vw,4.6rem); margin-bottom: .35em; }
-.schedule p { margin: .3em 0; max-width: 68ch; }
-.schedule .session-label { color: var(--red-dark); font: 500 .85rem/1.6 var(--font-mono); text-transform: uppercase; margin-bottom: 1.3rem; }
-.schedule a { text-decoration: underline; text-underline-offset: .18em; }
-.schedule .terms { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin: 1.6rem 0; border-block: 1px solid #bbb; padding-block: 1rem; }
-.terms strong { display:block; }
-#show-times { background:var(--red-dark); color:white; min-height:48px; }
-.schedule [hidden] { display:none; }
-#calendar { width:100%; min-height:420px; margin-block:1rem; }
-.schedule .help { margin-top:1rem; }
-.schedule :focus-visible { outline:3px solid #111; outline-offset:4px; }
-@media(max-width:680px) { .schedule .terms { grid-template-columns:1fr; gap:.4em; } }
+.nav-links .nav-cta[aria-current="page"] { color:var(--ink); }
+.nav-links .nav-cta[aria-current="page"]:hover { color:var(--chalk); }
+.nav-links .nav-cta[aria-current="page"]::after { display:none; }
+.schedule [hidden], .booking-stage.open .session-photo, #status:empty { display:none; }
+.booking-layout {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  align-items:center;
+  gap:clamp(28px,4vw,58px) 32px;
+  padding-block:clamp(44px,5vw,74px);
+}
+.booking-copy { min-width:0; }
+.schedule .eyebrow { color:#ff6569; font-size:.74rem; letter-spacing:.15em; }
+.schedule h1 { font-size:clamp(3.4rem,5.25vw,4.55rem); margin-bottom:24px; }
+.booking-intro { max-width:38ch; font-size:1.15rem; line-height:1.55; margin-bottom:14px; }
+.guardian,.help,.booking-policies p { color:#c6c6c6; line-height:1.55; }
+.guardian { font-size:.97rem; max-width:39ch; margin-bottom:24px; }
+.help { font-size:.93rem; margin:18px 0 0; }
+.schedule a { color:white; text-underline-offset:4px; }
+.schedule a:hover { text-decoration-color:var(--red); }
+#show-times { min-height:48px; gap:18px; font-weight:700; }
+#show-times span { font-size:1.35rem; line-height:1; }
+.booking-stage { min-width:0; scroll-margin-top:calc(var(--header-height) + 8px); }
+.session-photo { margin:0 0 0 auto; width:88%; height:clamp(420px,38vw,500px); border-radius:var(--radius); overflow:hidden; }
+.session-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 46%; }
+#status { padding:16px; margin:0; color:var(--chalk); }
+#calendar { min-height:430px; width:100%; }
+.booking-policies { grid-column:1/-1; border-top:1px solid var(--line-dark); display:grid; grid-template-columns:2fr 3fr; gap:32px; padding-top:28px; }
+.booking-policies h2 { font-size:1.65rem; margin-bottom:10px; }
+.booking-policies p { font-size:.98rem; margin:0; max-width:56ch; }
+@media(max-width:960px) {
+  .booking-layout { display:block; max-width:760px; padding-block:36px; }
+  .schedule h1 { font-size:clamp(3rem,9vw,4.35rem); margin-bottom:18px; }
+  .schedule h1 br { display:none; }
+  .schedule h1 .accent::after { content:" "; }
+  .guardian,.booking-intro { max-width:56ch; }
+  .booking-stage { margin-block:26px; }
+  .session-photo { width:100%; height:clamp(220px,53vw,360px); }
+  .booking-stage.open { margin-inline:-16px; }
+}
+@media(max-width:560px) {
+  .schedule h1 br { display:block; }
+  .schedule .eyebrow { font-size:.68rem; letter-spacing:.1em; }
+  .booking-intro { font-size:1.05rem; }
+  #show-times { width:100%; justify-content:space-between; }
+  .booking-policies { grid-template-columns:1fr; gap:24px; }
+}
+/* Give the month and its start times room to sit next to one another. */
+@media(min-width:961px) {
+  .booking-layout:has(.booking-stage.open) {
+    grid-template-columns:1fr;
+    gap:20px;
+    padding-top:38px;
+  }
+  .booking-layout:has(.open) .booking-copy {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:40px;
+    align-items:center;
+  }
+  .booking-layout:has(.open) h1 {
+    grid-column:1;
+    grid-row:2/4;
+    margin:0;
+    font-size:clamp(3rem,4.6vw,3.8rem);
+  }
+  .booking-layout:has(.open) h1 br { display:none; }
+  .booking-layout:has(.open) .accent::after { content:" "; }
+  .booking-layout:has(.open) .eyebrow { margin-bottom:8px; }
+  .booking-layout:has(.open) .booking-intro,
+  .booking-layout:has(.open) .guardian,
+  .booking-layout:has(.open) .help { grid-column:2; max-width:none; margin:0; }
+  .booking-layout:has(.open) .booking-intro { font-size:1rem; }
+  .booking-layout:has(.open) .guardian { font-size:.92rem; }
+  .booking-layout:has(.open) .help { margin-top:6px; }
+}
+@media(max-width:560px) {
+  .session-photo { height:auto; aspect-ratio:1.06; }
+}
+.schedule { scroll-margin-top:var(--header-height); }

@@ -10,14 +10,18 @@
   const track = name => window.dispatchEvent(new CustomEvent("360:booking", { detail: name }));
   const seen = new Set();
   button.hidden = false;
-  status.textContent = "The calendar opens here with Cal.com.";
+  status.textContent = "";
   button.addEventListener("click", () => {
     track("booking_started");
     button.hidden = true;
+    const stage = calendar.closest(".booking-stage");
+    stage.classList.add("open");
     status.tabIndex = -1;
     status.textContent = "Loading available times…";
     status.focus({ preventScroll: true });
     calendar.hidden = false;
+    if (matchMedia("(max-width: 960px)").matches) stage.scrollIntoView({ block: "start" });
+    else document.querySelector(".schedule").scrollIntoView({ block: "start" });
     let ready = false;
     let failed = false;
     const timer = setTimeout(fail, 18000);
@@ -26,7 +30,7 @@
       failed = true;
       clearTimeout(timer);
       calendar.hidden = true;
-      status.textContent = "The calendar couldn’t load. Contact Daniel below to request a time.";
+      status.textContent = "The calendar couldn’t load. Contact Daniel to request a time.";
       track("booking_error");
     }
     function on(action, callback) {
@@ -56,8 +60,11 @@
       track("booking_requested");
     });
     cal("inline", { elementOrSelector: "#calendar", calLink: eventPath,
-      config: { layout: "month_view", theme: "light" } });
-    cal("ui", { cssVarsPerTheme: { light: { "cal-brand": "#b51119" } } });
+      config: { layout: "month_view", theme: "dark" } });
+    cal("ui", {
+      theme: "dark", hideEventTypeDetails: true,
+      cssVarsPerTheme: { dark: { "cal-brand": "#ed1c24", "cal-brand-emphasis": "#b51119", "cal-brand-text": "#ffffff" } }
+    });
     const script = document.createElement("script");
     script.src = "https://app.cal.com/embed/embed.js";
     script.onerror = fail;
