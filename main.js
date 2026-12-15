@@ -513,7 +513,6 @@
       footer.appendChild(preferences);
     }
     if (choice === "yes") start();
-    else if (choice !== "no") document.body.appendChild(panel);
     document.addEventListener("click",function(e){
       var a = e.target.closest && e.target.closest("a");
       if (!a) return;
