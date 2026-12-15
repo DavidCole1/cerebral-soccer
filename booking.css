@@ -78,3 +78,4 @@
   .session-photo { height:auto; aspect-ratio:1.06; }
 }
 .schedule { scroll-margin-top:var(--header-height); }
+.session-price { display:block; font-size:1.3rem; font-weight:700; color:var(--chalk); margin-bottom:8px; }

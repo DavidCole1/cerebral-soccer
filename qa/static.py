@@ -9,6 +9,9 @@ for page in Path('.').glob('*.html'):
   if ':' in v or not v or v.startswith('/_vercel/'):continue
   assert Path(v.strip('/') if v!='/book' else 'book.html').exists(),(page,v)
   count+=1
- assert '$80' not in s
+ if page.name=='book.html':
+  assert '$80 per session' in s
+ else:
+  assert '$80' not in s
  assert not re.search('href="[^"]*#contact">Book Sessions',s)
 print(count,'local references verified')
