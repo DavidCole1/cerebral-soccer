@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /og.html
 
-Sitemap: https://360-soccer-training.vercel.app/sitemap.xml
+Sitemap: https://360soccertraining.com/sitemap.xml

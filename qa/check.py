@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   p.click('[data-choice='+('no' if mode=='deny' else 'yes')+']')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.locator('h1').count()==1
-  assert p.get_by_text('$80 per session',exact=True).is_visible()
+  for rate in ("$80 per session","$70 each","$280 total"): assert p.get_by_text(rate,exact=True).is_visible()
   assert p.locator(".nav-cta").evaluate("el=>getComputedStyle(el).color")=="rgb(0, 0, 0)" if width>960 else True
   assert 'app.cal.com' not in hits
   if mode=='contact':
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
    if mode=='timeout': p.clock.install()
    p.click('#show-times')
    assert p.is_hidden(".session-photo")
-   assert p.get_by_text("$80 per session",exact=True).is_visible()
+   for rate in ("$80 per session","$70 each","$280 total"): assert p.get_by_text(rate,exact=True).is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
    if mode=='timeout': p.clock.fast_forward(19000)
    if mode=='blocked':

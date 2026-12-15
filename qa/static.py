@@ -10,7 +10,7 @@ for page in Path('.').glob('*.html'):
   assert Path(v.strip('/') if v!='/book' else 'book.html').exists(),(page,v)
   count+=1
  if page.name=='book.html':
-  assert '$80 per session' in s
+  assert all(x in s for x in ['$80 per session','$70 each','$280 total']) and 'under 18' not in s
  else:
   assert '$80' not in s
  assert not re.search('href="[^"]*#contact">Book Sessions',s)

@@ -20,7 +20,7 @@
     status.textContent = "Loading available times…";
     status.focus({ preventScroll: true });
     calendar.hidden = false;
-    if (matchMedia("(max-width: 960px)").matches) stage.scrollIntoView({ block: "start" });
+    if (matchMedia("(max-width: 960px)").matches) document.querySelector(".rates").scrollIntoView({ block: "start" });
     else document.querySelector(".schedule").scrollIntoView({ block: "start" });
     let ready = false;
     let failed = false;
